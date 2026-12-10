@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#252A24">
+<title>ВАХТА — приложение для вахты</title>
+<meta name="claude:search" content="Презентация платформы ВАХТА от McGuffin для компаний с вахтовым методом: проблема срывов заезда, живое демо приложения работника и кабинета компании по шагам, калькулятор экономии и предложение пилота. Графитовый и лаймовый стиль, крупные цифры. Продуктовая презентация, лендинг B2B SaaS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенный, деловой, без пафоса — для директора, который читает с телефона
+   IDEA: табло вахты — одна главная цифра на экран
+   PICTURE: живое демо продукта в центре страницы
+   COLOUR/TYPE: графит #252A24, лайм #D2F85A, молочный #F1F1ED; Manrope
+   LAYOUT: полосы во всю ширину, текст слева, цифры крупно; на телефоне — одна колонка */
+:root{--g:#252A24;--lime:#D2F85A;--lime-d:#B9E03A;--milk:#F1F1ED;--grey:#858981;--muted:#6B6F67;--line:#D9D9D2;--err:#C2372B}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--milk);color:var(--g);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.dk{background:var(--g);color:var(--milk)}
+.lm{background:var(--lime);color:var(--g)}
+.wh{background:#fff}
+h1{font-size:clamp(42px,6.4vw,80px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em;text-wrap:balance;max-width:880px}
+h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,2.1vw,22px);line-height:1.45;max-width:720px;margin-top:20px}
+.dk .muted{color:#A9ADA4}.muted{color:var(--muted)}
+.small{font-size:14px}.xs{font-size:13px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn.l{background:var(--lime);color:var(--g)}.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lime-d);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(37,42,36,.96);color:var(--milk)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:22px;text-decoration:none}
+.top nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:600}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{text-decoration:none;color:#C9CCC4;white-space:nowrap}.top nav a:hover{color:var(--lime)}
+@media(max-width:700px){.top nav a:not(.k){display:none}}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="#start">ВАХТА</a><nav aria-label="Разделы"><a href="#problem">Проблема</a><a href="#solution">Решение</a><a class="k" href="#demo">Демо</a><a href="#money">Экономика</a><a href="#pilot">Пилот</a></nav></div></header>
+
+<style>
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.hero .seg{display:flex;gap:6px;margin-bottom:28px}.hero .seg i{flex:1;height:10px;border-radius:5px;background:#3A4038}.hero .seg i.on{background:var(--lime)}
+.board{background:#2F352E;border-radius:28px;padding:28px}
+.board .t{display:flex;justify-content:space-between;color:#A9ADA4;font-weight:600;font-size:15px;gap:10px}
+.board .st{color:var(--lime);background:rgba(210,248,90,.14);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.board .v{font-size:clamp(64px,8vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:22px}
+.board .c{font-size:18px;color:#D9DCD4;font-weight:600;margin-top:6px}
+.board .bar{height:12px;border-radius:6px;background:#414840;margin-top:22px;overflow:hidden}.board .bar i{display:block;height:100%;width:40%;background:var(--lime);border-radius:6px}
+.board .f{display:flex;justify-content:space-between;color:#C9CCC4;font-size:14px;font-weight:600;margin-top:10px}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="dk hero" id="start"><div class="wrap grid">
+ <div><div class="seg" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Вся вахта<br>в&nbsp;одном приложении</h1>
+  <p class="lead" style="color:#D9DCD4">Приложение для вахтовиков и программа для офиса вахты. Работник видит в телефоне, когда ехать, как добираться, где жить и сколько заработал. Компания заранее знает, кто не готов к заезду, и успевает найти замену.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn l" href="#demo">Посмотреть демо →</a><a class="btn g" href="#money">Сколько экономит</a></div></div>
+ <div class="board" aria-label="Пример главного экрана работника"><div class="t"><span>Текущая вахта · ЯНАО</span><span class="st">На объекте</span></div>
+  <div class="v num">18 дней</div><div class="c">до возвращения домой</div><div class="bar"><i></i></div><div class="f"><span>12 из 30 дней</span><span>25 декабря — выезд</span></div></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:40px}
+.card{background:#fff;border-radius:22px;padding:24px}
+.card .n{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.card p{margin-top:10px;font-size:16px;color:var(--muted)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:56px;background:var(--g);color:var(--milk);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.cost .big{white-space:nowrap;font-size:clamp(40px,5.4vw,66px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--lime)}
+.cost .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #3A4038;font-size:15px}.cost .row b{white-space:nowrap}
+@media(max-width:820px){.cost{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem"><div class="wrap">
+ <h2>Вахта держится на звонках, таблицах и чатах. Поэтому о срыве узнают в день вылета.</h2>
+ <p class="lead muted">Сейчас офис вахты обзванивает людей, ведёт списки в Excel и пересылает их по чатам. Работник узнаёт даты и зарплату из чата бригады. Если кто-то не приехал, это выясняется в последний момент, и место на объекте пустует.</p>
+ <div class="cards">
+  <div class="card"><div class="n">01</div><h3 style="margin-top:14px">Неявка на заезд</h3><p>Человек передумал или заболел, а офис узнаёт об этом в день выезда. Замену ищут несколько дней.</p></div>
+  <div class="card"><div class="n">02</div><h3 style="margin-top:14px">Просроченный допуск</h3><p>Медосмотр или удостоверение истекает посреди вахты, и человека не допускают к работе.</p></div>
+  <div class="card"><div class="n">03</div><h3 style="margin-top:14px">Всё вручную</h3><p>Списки на автобус, кто в какой комнате, какие билеты сдать — всё собирают в Excel за день до выезда.</p></div>
+  <div class="card"><div class="n">04</div><h3 style="margin-top:14px">Люди не возвращаются</h3><p>Непонятные начисления, холод в модуле, офис не отвечает. На следующую вахту человек едет к другому работодателю.</p></div></div>
+ <div class="cost"><div><p class="muted" style="color:#A9ADA4;font-weight:600">Один сорванный заезд стоит</p><div class="big num">≈ 146 000 ₽</div><p style="margin-top:12px;color:#C9CCC4">Пример для оператора на северном объекте. Ваши цифры посчитаем на пилоте.</p></div>
+  <div><div class="row"><span>Место пустует, пока едет замена: 4 смены × 32 000 ₽ недоработанного</span><b class="num">128 000 ₽</b></div><div class="row"><span>Срочный билет для замены на 60% дороже</span><b class="num">12 900 ₽</b></div><div class="row"><span>Удержание при сдаче билета 25%</span><b class="num">5 375 ₽</b></div></div></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}
+.side{border-radius:26px;padding:clamp(22px,3vw,34px)}
+.side ul{list-style:none;margin-top:18px}.side li{padding:12px 0;border-top:1px solid rgba(37,42,36,.14);display:flex;gap:12px}
+.dk .side li,.side.dkk li{border-color:#3A4038}
+.side li::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;margin-top:9px;flex:none;opacity:.8}
+.side.dkk{background:#2F352E}.side.lmm{background:var(--lime);color:var(--g)}
+.link{margin-top:14px;text-align:center;font-weight:700;color:var(--lime)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dk" id="solution"><div class="wrap">
+ <h2>Работник и офис работают в одной системе</h2>
+ <p class="lead" style="color:#C9CCC4">Работник нажимает кнопку в телефоне — «еду», «задерживаюсь», «сломалась батарея» — и офис сразу это видит. Звонить и пересылать не нужно.</p>
+ <div class="two">
+  <div class="side lmm"><h3>В телефоне у работника</h3><ul><li>Сколько дней до дома и когда следующая вахта</li><li>Что сделать перед заездом: медосмотр, документы, размер спецовки, подтвердить поездку</li><li>Билеты, маршрут, кто встречает</li><li>Своя комната, столовая, заявка коменданту</li><li>Сколько уже заработал и расчётный лист</li><li>Ссылка для семьи с датами, чаты. Работает и без интернета</li></ul></div>
+  <div class="side dkk"><h3>На компьютере в офисе вахты</h3><ul><li>Кто сейчас на объекте, кто в дороге, кто дома и хватает ли людей</li><li>Кто не готов к заезду или отказался, и кого поставить вместо него</li><li>Списки на автобус и кто в какой комнате — собираются сами</li><li>У кого истекает медосмотр или допуск. С просроченным не отправят</li><li>Мастер отмечает смены, зарплата считается сама</li><li>Жалобы и заявки по быту, оценки городков</li></ul></div></div>
+ <p class="small" style="color:#C9CCC4;margin-top:20px;max-width:820px">Билеты покупает ваш офис или тревел-агент: ВАХТА подключается к нему и показывает работнику маршрут. Жильё — ваш вахтовый городок: ВАХТА распределяет комнаты и места.</p>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:8px;position:sticky;top:80px}
+.step{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:0;border-radius:18px;padding:14px 16px;cursor:pointer}
+.step .k{width:30px;height:30px;border-radius:50%;background:var(--milk);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.step b{display:block;font-size:15px;line-height:1.3}.step span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:3px}
+.step[aria-pressed=true]{background:var(--g);color:var(--milk)}.step[aria-pressed=true] .k{background:var(--lime);color:var(--g)}.step[aria-pressed=true] span{color:#C9CCC4}
+.frame{background:var(--g);border-radius:28px;padding:10px;position:relative}
+.frame iframe{display:block;width:100%;height:880px;border:0;border-radius:20px;background:var(--milk)}
+.hint{background:var(--lime);color:var(--g);border-radius:16px;padding:12px 16px;font-size:15px;font-weight:600;margin-bottom:10px}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.steps{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 calc(-1*max(5vw,18px));padding-inline:max(5vw,18px)}.step{min-width:240px;scroll-snap-align:start}.frame{padding:6px;border-radius:24px}.frame iframe{height:760px;border-radius:18px}}
+</style>
+<section class="band" id="demo"><div class="wrap">
+ <h2>Демо: как ВАХТА предотвращает срыв заезда</h2>
+ <p class="lead muted">Шесть шагов, около двух минут. Выберите шаг, и демо откроет нужный экран. Внутри можно нажимать всё.</p>
+ <div class="demo">
+  <div class="steps" role="group" aria-label="Шаги демо" id="steps"></div>
+  <div><div class="hint" id="hint" role="status"></div><div class="frame"><div id="fb" style="position:absolute;inset:10px;border-radius:20px;background:var(--milk);display:none;place-items:center;text-align:center;padding:24px;z-index:1"><div><p style="font-weight:700;font-size:18px">Демо не открылось в этом окне</p><p class="small muted" style="margin:8px 0 18px">Так бывает во встроенных просмотрщиках. Откройте его отдельно, всё будет работать.</p><a class="btn l" href="demo.html" target="_blank" rel="noopener">Открыть демо</a></div></div><iframe id="demo-frame" src="demo.html" title="Демо ВАХТА"></iframe></div>
+   <p class="xs muted" style="margin-top:10px">Компании и данные вымышлены, ставки условные. <a href="demo.html" target="_blank" rel="noopener">Открыть демо отдельно</a></p></div></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);margin-top:36px;align-items:start}
+.fld{display:block;margin-bottom:22px}.fld .r{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.fld output{font-variant-numeric:tabular-nums}
+.fld input{width:100%;margin-top:10px;accent-color:#252A24;height:28px}
+.fld .s{font-size:13px;color:#4A5245;margin-top:2px}
+.res{background:var(--g);color:var(--milk);border-radius:28px;padding:clamp(22px,3vw,34px)}
+.res .big{font-size:clamp(48px,6.5vw,78px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--lime);margin-top:6px}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #3A4038;font-size:15px}
+.res .row b{white-space:nowrap}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lm" id="money"><div class="wrap">
+ <h2>Посчитайте на своих цифрах</h2>
+ <p class="lead">Основная экономия возникает, когда срыв видно за несколько дней до заезда. Подставьте свои значения.</p>
+ <div class="calc">
+  <div>
+   <label class="fld"><span class="r"><span>Вахтовых сотрудников</span><output id="o-w"></output></span><input type="range" id="i-w" min="50" max="5000" step="50" value="500"><span class="s">график 30/30: каждый едет на заезд раз в два месяца</span></label>
+   <label class="fld"><span class="r"><span>Сколько заездов срывается</span><output id="o-r"></output></span><input type="range" id="i-r" min="1" max="15" step="1" value="5"><span class="s">отказы, неявки, недопуск, нет билета</span></label>
+   <label class="fld"><span class="r"><span>Во что обходится один срыв</span><output id="o-c"></output></span><input type="range" id="i-c" min="30000" max="400000" step="1000" value="146000"><span class="s">пустое место, срочный билет, сдача билета</span></label>
+   <label class="fld"><span class="r"><span>Сколько срывов удаётся предотвратить</span><output id="o-p"></output></span><input type="range" id="i-p" min="10" max="80" step="5" value="50"><span class="s">наше предположение, проверим на пилоте</span></label>
+  </div>
+  <div class="res" aria-live="polite"><div class="small" style="color:#A9ADA4;font-weight:600">Сколько сэкономите за год</div><div class="big num" id="r-save"></div>
+   <div class="row" style="margin-top:18px"><span>Заездов в год</span><b class="num" id="r-trips"></b></div>
+   <div class="row"><span>Из них срывается</span><b class="num" id="r-fails"></b></div>
+   <div class="row"><span>Удастся предотвратить</span><b class="num" id="r-saved"></b></div>
+   <div class="row"><span>Подписка ВАХТА в год, при 400 ₽ за сотрудника в месяц</span><b class="num" id="r-sub"></b></div>
+   <div class="row"><span>Экономия больше подписки</span><b class="num" id="r-roi" style="color:var(--lime)"></b></div>
+   <p class="xs" style="color:#A9ADA4;margin-top:12px">Время офиса вахты и удержание людей сюда не входят. Цена подписки условная, окончательную называем после аудита.</p></div></div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin-top:36px;font-size:15px;background:#fff;border-radius:22px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:16px 18px;border-bottom:1px solid #E6E6E0;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.us td{background:var(--g);color:var(--milk)}.tbl tr.us td:first-child{color:var(--lime);font-weight:800}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0}.tbl td{border:0;padding:4px 18px}.tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:700}.tbl tr.us td::before{color:#A9ADA4}.tbl tr{border-bottom:1px solid #E6E6E0}}
+</style>
+<section class="band" id="market"><div class="wrap">
+ <h2>Что уже есть на рынке</h2>
+ <p class="lead muted">Вахтовый наём растёт: по данным hh.ru, в начале 2024 года вахтовых вакансий было на 74% больше, чем годом раньше. Но саму вахту до сих пор ведут в разных программах, таблицах и чатах.</p>
+ <table class="tbl"><thead><tr><th>Кто</th><th>Что делает</th><th>Чего не хватает</th></tr></thead><tbody>
+  <tr><td data-l="Кто"><b>Биржи вакансий</b><br><span class="small muted">ВахтаGO и аналоги</span></td><td data-l="Что делает">Помогают найти работу и работников</td><td data-l="Чего не хватает">Работают только на этапе найма</td></tr>
+  <tr><td data-l="Кто"><b>Тревел-сервисы</b><br><span class="small muted">например, Travel Code</span></td><td data-l="Что делает">Ротации, групповые билеты, перелёты</td><td data-l="Чего не хватает">Нет допусков, жилья, табеля и приложения работника</td></tr>
+  <tr><td data-l="Кто"><b>Учётные системы</b><br><span class="small muted">1С:ЗУП</span></td><td data-l="Что делает">Табель, начисления, кадровый учёт</td><td data-l="Чего не хватает">Работник в них не участвует, о срыве не узнают заранее</td></tr>
+  <tr><td data-l="Кто"><b>Заказная разработка</b><br><span class="small muted">порталы быта для одного месторождения</span></td><td data-l="Что делает">Расселение, питание, заявки</td><td data-l="Чего не хватает">Дорого и долго, под одного заказчика</td></tr>
+  <tr class="us"><td data-l="Кто">ВАХТА</td><td data-l="Что делает">Вся вахта целиком: сборы, дорога, жильё, документы, смены, деньги, связь</td><td data-l="Чего не хватает">Готовая программа по подписке. Подключается к вашей 1С и тревел-агенту</td></tr></tbody></table>
+ <p class="xs muted" style="margin-top:12px">За рубежом платформы для вахтовых (FIFO) компаний уже выделились в отдельную категорию: Fly2Work, Quartex и другие.</p>
+</div></section>
+
+<style>
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:36px}
+.priv div{border-radius:22px;padding:22px;background:#2F352E}
+.priv b{display:block;font-size:18px;color:var(--lime);margin-bottom:8px}
+</style>
+<section class="band dk" id="data"><div class="wrap">
+ <h2>Компания видит только то, что нужно для работы</h2>
+ <div class="priv">
+  <div><b>Медицина</b>Только «действует / не действует». Диагнозов и подробностей компания не видит.</div>
+  <div><b>Самочувствие</b>Отметки сна видит только работник. Мастер получает сигнал об усталости, только если работник сам его отправил.</div>
+  <div><b>Оценки быта</b>Анонимные: офис видит только среднюю оценку городка.</div>
+  <div><b>Только своё</b>Каждая компания видит только своих людей. Данные хранятся в России.</div></div>
+</div></section>
+
+<style>
+.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:36px}
+.pil .card .n{color:var(--g)}
+.end{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:56px;background:var(--lime);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.end h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;max-width:620px;line-height:1.15}
+</style>
+<section class="band" id="pilot"><div class="wrap">
+ <h2>Пилот на одном объекте</h2>
+ <p class="lead muted">За 4–8 месяцев вы увидите результат на своих людях и решите, нужно ли подключать остальные объекты.</p>
+ <div class="pil">
+  <div class="card"><div class="n">1</div><h3 style="margin-top:14px">Разбор · 2–4 недели</h3><p>Смотрим ваши заезды за 3 месяца: сколько было срывов, почему, во что обошлись.</p></div>
+  <div class="card"><div class="n">2</div><h3 style="margin-top:14px">Запуск · 2–4 недели</h3><p>Загружаем людей и графики из ваших таблиц, работники получают SMS со ссылкой, учим офис.</p></div>
+  <div class="card"><div class="n">3</div><h3 style="margin-top:14px">Работа · 3–6 месяцев</h3><p>От полутора до трёх циклов 30/30 на объекте. Подключаем 1С и вашего тревел-агента.</p></div>
+  <div class="card"><div class="n">4</div><h3 style="margin-top:14px">Итог</h3><p>Сколько срывов было и стало, сколько времени уходит на заезд, сколько людей вернулось. По этим цифрам решаем, подключать ли другие объекты.</p></div></div>
+ <div class="end"><h3>Следующий шаг: встреча на 40 минут с руководителем вахты и сотрудниками офиса.</h3><a class="btn" style="background:var(--g);color:var(--milk)" href="#demo">Ещё раз посмотреть демо</a></div>
+ <p class="xs muted" style="margin-top:28px">ВАХТА, продукт McGuffin. Демонстрационная версия: компании, люди и цифры вымышлены. Источники: hh.ru (через «Т‑Банк Бизнес секреты»), App Store, сайты Travel Code, Fly2Work, Quartex.</p>
+</div></section>
+
+<script>
+{
+const STEPS=[
+ {t:'До заезда',d:'Работник видит, что готово и что нет',hint:'Это приложение работника за 3 дня до заезда: дни до заезда, готовность, билеты. Ниже сервисы.',m:{phase:'before',mode:'employee',tab:'home'}},
+ {t:'Отказ от заезда',d:'Работник нажал «Не смогу», компания видит риск',hint:'Работник написал, что не приедет. На главном экране офиса сразу видно: заезд под угрозой и сколько это стоит.',m:{decline:true,mode:'hr',hr:'overview'}},
+ {t:'Замена в один клик',d:'Система предлагает, кого отправить вместо него',hint:'Нажмите «Пригласить» у подходящего кандидата. Через пару секунд придёт подтверждение, билет переоформится, и срыв будет предотвращён.',m:{mode:'hr',hr:'arrivals',repl:true}},
+ {t:'Трансфер и расселение',d:'Списки и комнаты собираются сами',hint:'Раздел «Проживание»: видно, кто в какой комнате и какие места заняты под новый заезд. Списки на автобус собираются в разделе «Заезды».',m:{mode:'hr',hr:'camps'}},
+ {t:'На объекте',d:'Дни до дома, начисления, смены',hint:'Работник на вахте: 18 дней до дома, начислено за вахту, следующая смена. Попробуйте открыть «Жильё» и отправить заявку коменданту.',m:{phase:'onsite',mode:'employee',tab:'home'}},
+ {t:'Табель и деньги',d:'Мастер подтверждает смены, начисления обновляются',hint:'Подтвердите табель, и работник увидит это в разделе «Финансы». Расходы на персонал считаются автоматически.',m:{mode:'hr',hr:'payroll'}}];
+const box=document.getElementById('steps'),hint=document.getElementById('hint'),fr=document.getElementById('demo-frame');let cur=-1,ready=false,pending=null;
+box.innerHTML=STEPS.map((s,i)=>`<button class="step" data-i="${i}" aria-pressed="false"><span class="k">${i+1}</span><span style="margin:0;color:inherit"><b>${s.t}</b><span>${s.d}</span></span></button>`).join('');
+function send(m){try{fr.contentWindow.postMessage({vahta:m},'*')}catch(e){}}
+function go(i){cur=i;box.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));hint.textContent=STEPS[i].hint;if(ready)send(STEPS[i].m);else pending=STEPS[i].m}
+box.addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;go(+b.dataset.i);if(innerWidth<900)hint.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+let alive=false;addEventListener('message',e=>{if(e.source===fr.contentWindow&&e.data&&e.data.vahtaReady){alive=true;document.getElementById('fb').style.display='none';ready=true;send(pending||STEPS[cur].m);pending=null}});
+fr.addEventListener('load',()=>{ready=true;send(pending||STEPS[cur].m);pending=null});
+setTimeout(()=>{if(!alive)document.getElementById('fb').style.display='grid'},8000);
+go(0);
+const $=id=>document.getElementById(id),rub=n=>Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₽',int=n=>Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ');
+function calc(){const w=+$('i-w').value,r=+$('i-r').value/100,c=+$('i-c').value,p=+$('i-p').value/100;
+ $('o-w').textContent=int(w);$('o-r').textContent=Math.round(r*100)+'%';$('o-c').textContent=rub(c);$('o-p').textContent=Math.round(p*100)+'%';
+ const trips=w*6,fails=trips*r,saved=fails*p,save=saved*c,sub=w*400*12;
+ $('r-trips').textContent=int(trips);$('r-fails').textContent=int(fails);$('r-saved').textContent=int(saved);$('r-save').textContent=save>=1e6?(save/1e6).toFixed(1).replace('.',',')+' млн ₽':rub(save);
+ $('r-sub').textContent=rub(sub);$('r-roi').textContent=sub?'×'+(save/sub).toFixed(1).replace('.',','):'—'}
+['i-w','i-r','i-c','i-p'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+</script>
+</body></html>
